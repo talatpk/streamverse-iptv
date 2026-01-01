@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StreamVerse - Premium IPTV streaming platform with thousands of channels from around the world. Watch live TV by country, category, and language.">
+    <meta name="keywords" content="IPTV, streaming, live TV, channels, worldwide TV">
+    <meta name="author" content="StreamVerse">
+    <title>StreamVerse | Premium IPTV Streaming</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Loader -->
+    <div id="loader" class="loader-overlay">
+        <div class="loader-content">
+            <div class="loader-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+            </div>
+            <h2 class="loader-title">StreamVerse</h2>
+            <p class="loader-subtitle">Loading channels from around the world...</p>
+            <div class="loader-progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app hidden">
+        <!-- Header -->
+        <header class="header glassmorphism">
+            <div class="header-left">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <span class="logo-text">Stream<span class="gradient-text">Verse</span></span>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search channels, countries, categories...">
+                    <button class="search-clear hidden" id="searchClear">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="stats-badges">
+                    <div class="stat-badge">
+                        <i class="fas fa-tv"></i>
+                        <span id="totalChannels">0</span> Channels
+                    </div>
+                    <div class="stat-badge">
+                        <i class="fas fa-globe"></i>
+                        <span id="totalCountries">0</span> Countries
+                    </div>
+                </div>
+                <button class="favorites-btn" id="favoritesBtn" title="Favorites">
+                    <i class="fas fa-heart"></i>
+                    <span class="favorites-count" id="favoritesCount">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs glassmorphism">
+            <button class="nav-tab active" data-tab="countries">
+                <i class="fas fa-globe-americas"></i>
+                <span>Countries</span>
+            </button>
+            <button class="nav-tab" data-tab="categories">
+                <i class="fas fa-layer-group"></i>
+                <span>Categories</span>
+            </button>
+            <button class="nav-tab" data-tab="languages">
+                <i class="fas fa-language"></i>
+                <span>Languages</span>
+            </button>
+            <button class="nav-tab" data-tab="all">
+                <i class="fas fa-th-large"></i>
+                <span>All Channels</span>
+            </button>
+            <button class="nav-tab" data-tab="favorites">
+                <i class="fas fa-heart"></i>
+                <span>Favorites</span>
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar Filters -->
+            <aside class="sidebar glassmorphism" id="sidebar">
+                <div class="sidebar-header">
+                    <h3 id="sidebarTitle">
+                        <i class="fas fa-filter"></i>
+                        Select Country
+                    </h3>
+                    <div class="sidebar-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="filterSearch" placeholder="Filter...">
+                    </div>
+                </div>
+                <div class="sidebar-content" id="sidebarContent">
+                    <!-- Dynamic content -->
+                </div>
+            </aside>
+
+            <!-- Channels Grid -->
+            <section class="channels-section">
+                <div class="channels-header">
+                    <div class="channels-info">
+                        <h2 id="channelsTitle">All Channels</h2>
+                        <p id="channelsSubtitle">Browse all available channels</p>
+                    </div>
+                    <div class="channels-controls">
+                        <div class="view-toggle">
+                            <button class="view-btn active" data-view="grid" title="Grid View">
+                                <i class="fas fa-th-large"></i>
+                            </button>
+                            <button class="view-btn" data-view="list" title="List View">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                        <select id="sortSelect" class="sort-select">
+                            <option value="name">Sort by Name</option>
+                            <option value="country">Sort by Country</option>
+                            <option value="category">Sort by Category</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="channels-grid" id="channelsGrid">
+                    <!-- Dynamic channels -->
+                </div>
+                <div class="load-more-container hidden" id="loadMoreContainer">
+                    <button class="load-more-btn" id="loadMoreBtn">
+                        <i class="fas fa-plus"></i>
+                        Load More Channels
+                    </button>
+                </div>
+                <div class="no-results hidden" id="noResults">
+                    <div class="no-results-icon">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <h3>No Channels Found</h3>
+                    <p>Try adjusting your filters or search terms</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Video Player Modal -->
+        <div class="player-modal hidden" id="playerModal">
+            <div class="player-backdrop" id="playerBackdrop"></div>
+            <div class="player-container glassmorphism">
+                <div class="player-header">
+                    <div class="player-info">
+                        <img src="" alt="" class="player-logo" id="playerLogo">
+                        <div class="player-details">
+                            <h3 id="playerTitle">Channel Name</h3>
+                            <p id="playerMeta">Country • Category</p>
+                        </div>
+                    </div>
+                    <div class="player-actions">
+                        <button class="player-action-btn" id="playerFavorite" title="Add to Favorites">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <button class="player-action-btn" id="playerShare" title="Share">
+                            <i class="fas fa-share-alt"></i>
+                        </button>
+                        <button class="player-close-btn" id="playerClose">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="player-wrapper">
+                    <video id="videoPlayer" class="video-player" controls playsinline>
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="player-loading" id="playerLoading">
+                        <div class="player-spinner"></div>
+                        <p>Connecting to stream...</p>
+                    </div>
+                    <div class="player-error hidden" id="playerError">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>Unable to load stream</p>
+                        <button class="retry-btn" id="retryBtn">
+                            <i class="fas fa-redo"></i>
+                            Retry
+                        </button>
+                    </div>
+                </div>
+                <div class="player-quality" id="playerQuality">
+                    <span class="quality-badge">HD</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
